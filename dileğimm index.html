@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>❤️ Biz ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  width:100vw;height:100vh;
+  overflow:hidden;
+  background:black;
+  color:white;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* 🌌 YILDIZ GÖKYÜZÜ */
+#sky{position:fixed;inset:0;overflow:hidden;z-index:0}
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:1}
+}
+
+/* ❤️ KALP */
+.heart{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:520px;height:480px;
+  background:linear-gradient(145deg,#ff4d6d,#ff0a54);
+  clip-path:polygon(50% 15%,80% 0,100% 30%,50% 90%,0 30%,20% 0);
+  animation:beat 1.2s infinite;
+  box-shadow:
+    0 0 120px #ff3b8d,
+    0 0 260px #ff6fb1,
+    0 0 520px #ff9ecf;
+  cursor:pointer;
+  z-index:2;
+}
+
+@keyframes beat{
+  0%,100%{
+    transform:translate(-50%,-50%) scale(1);
+  }
+  50%{
+    transform:translate(-50%,-50%) scale(1.25);
+  }
+}
+
+/* 💥 EKRAN FLASH */
+.flash{
+  position:fixed;inset:0;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+  z-index:5;
+}
+
+/* 📝 KALP YAZISI */
+.heart-text{
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  align-items:center;     /* DİKEY ORTA */
+  justify-content:center; /* YATAY ORTA */
+
+  text-align:center;
+  pointer-events:none;
+}
+
+#name{
+  font-size:42px;
+  display:block;
+  margin-bottom:10px;
+}
+
+@keyframes glowText{
+  0%,100%{text-shadow:0 0 10px #fff,0 0 20px #ff4d6d}
+  50%{text-shadow:0 0 30px #fff,0 0 60px #ff0a54}
+}
+
+/* 🦋 MAVİ KELEBEK */
+.butterfly{
+  position:absolute;
+  top:calc(50% - 320px);
+  left:50%;
+  transform:translateX(-50%);
+  font-size:36px;
+  filter:drop-shadow(0 0 12px #4fc3ff);
+  animation:fly 3s infinite;
+  z-index:3;
+}
+@keyframes fly{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-20px)}
+}
+
+/* 🪐 SATÜRN */
+.saturn{
+  position:absolute;
+  right:80px;bottom:80px;
+  width:220px;height:220px;
+  animation:float 6s ease-in-out infinite;
+  cursor:pointer;
+  z-index:2;
+}
+.planet{
+  position:absolute;inset:40px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffe0a3,#c98a3a,#8a4f1d);
+  box-shadow:0 0 60px rgba(255,200,120,.8);
+}
+.ring{
+  position:absolute;
+  top:95px;left:-20px;
+  width:260px;height:60px;
+  border-radius:50%;
+  background:linear-gradient(90deg,transparent,#f3c98b,#f3c98b,transparent);
+  transform:rotateX(70deg) rotateZ(-15deg);
+}
+.saturn-text{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  text-shadow:0 0 20px #ffd28a;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+/* ⏱️ SAYAÇ */
+#counter{
+  position:absolute;
+  bottom:40px;
+  width:100%;
+  text-align:center;
+  font-size:26px;
+  text-shadow:0 0 15px #fff;
+  z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div class="flash" id="flash"></div>
+
+<div class="heart" onclick="playMusic();spawnHearts();flashScreen();">
+  <div class="heart-text">
+    <div>
+      <span id="name">AŞKIMMM</span>
+      SENİ ÇOK SEVİYORUM ❤️
+    </div>
+  </div>
+</div>
+
+<div class="butterfly">🦋</div>
+
+<div class="saturn" onclick="wishLight()">
+  <div class="ring"></div>
+  <div class="planet"></div>
+  <div class="saturn-text">DİLEĞİMMM</div>
+</div>
+
+<div id="counter"></div>
+
+<audio id="music" src="https://files.catbox.moe/7y6v3v.mp3"></audio>
+
+<script>
+/* 🌌 YILDIZLAR */
+const sky=document.getElementById('sky');
+for(let i=0;i<600;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.opacity=Math.random();
+  s.style.transform=`scale(${Math.random()*1.5+0.5})`;
+  sky.appendChild(s);
+}
+
+/* 💖 İSİM DÖNGÜ */
+const names=["AŞKIMMM","BALIMMM","GÜZELİMMM","CANIMMM","HAYATIMMM"];
+let n=0;
+setInterval(()=>{
+  document.getElementById('name').innerText=names[n%names.length];
+  n++;
+},2000);
+
+/* ⏱️ GERÇEK TAKVİM */
+const startDate=new Date(2026,0,3,22,12);
+const counter=document.getElementById('counter');
+function updateCounter(){
+  const now=new Date();
+  let y=now.getFullYear()-startDate.getFullYear();
+  let m=now.getMonth()-startDate.getMonth();
+  let d=now.getDate()-startDate.getDate();
+  let h=now.getHours()-startDate.getHours();
+  if(h<0){h+=24;d--}
+  if(d<0){d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();m--}
+  if(m<0){m+=12;y--}
+  counter.innerText=`${y} Yıl ${m} Ay ${d} Gün ${h} Saat`;
+}
+setInterval(updateCounter,1000);updateCounter();
+
+/* 🎵 MÜZİK */
+function playMusic(){
+  const m=document.getElementById('music');
+  m.volume=0.9;
+  m.play().catch(()=>{});
+}
+
+/* 💥 FLASH */
+function flashScreen(){
+  const f=document.getElementById('flash');
+  f.style.opacity='0.7';
+  setTimeout(()=>f.style.opacity='0',120);
+}
+
+/* 💖 KALP PATLAMASI */
+function spawnHearts(){
+  for(let i=0;i<30;i++){
+    const h=document.createElement('div');
+    h.innerText='💖';
+    h.style.position='fixed';
+    h.style.left='50%';
+    h.style.top='50%';
+    h.style.fontSize='22px';
+    h.style.transition='1.2s';
+    document.body.appendChild(h);
+    setTimeout(()=>{
+      h.style.transform=`translate(${Math.random()*600-300}px,${Math.random()*600-300}px)`;
+      h.style.opacity='0';
+    },10);
+    setTimeout(()=>h.remove(),1300);
+  }
+}
+
+/* 🪐 DİLEK IŞIĞI */
+function wishLight(){
+  document.querySelector('.saturn').style.filter='drop-shadow(0 0 40px gold)';
+  setTimeout(()=>document.querySelector('.saturn').style.filter='',600);
+}
+</script>
+
+</body>
+</html>
